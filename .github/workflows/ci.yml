@@ -1,0 +1,24 @@
+name: Verify developer preview
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - run: python3 -m unittest discover -s tests -v
+      - run: node --check server/static/app.js
+      - run: bash scripts/test-core.sh
+      - run: bash scripts/build-debug.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: call-concierge-debug
+          path: app/build/sdk-debug/call-concierge-debug.apk

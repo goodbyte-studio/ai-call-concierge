@@ -1,0 +1,2 @@
+# Working on this project
+Start with README.md, docs/PROJECT_STATE.md and docs/ARCHITECTURE.md; keep changes small and tested. Keep ordinary Android cellular call control separate from internet media. Do not claim privileged SIM audio access, use hidden API/speaker hacks, automatically enable forwarding, or bypass disclosure/consent. Keep secrets local and out of Git. No audio recording or generated speech in test fixtures. Run tests and build APK before declaring a build ready. Update project state with evidence and limitations.
